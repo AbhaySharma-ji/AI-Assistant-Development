@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🧠 My AI Assistant</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f9f9ff; }
+    h1 { color: #333; }
+    form { margin-bottom: 20px; }
+    select, textarea, button { width: 100%; padding: 10px; margin: 8px 0; border-radius: 5px; }
+    button { background: #007bff; color: white; border: none; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .result { background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0px 2px 6px rgba(0,0,0,0.1); margin-top: 20px; }
+    .feedback { margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <h1>🧠 My AI Assistant</h1>
+  <p>Answer questions, summarize text, and generate creative content.</p>
+
+  <form method="POST">
+    <label>Choose a mode:</label>
+    <select name="mode">
+      <option value="answer" {% if mode=="answer" %}selected{% endif %}>Answer</option>
+      <option value="summarize" {% if mode=="summarize" %}selected{% endif %}>Summarize</option>
+      <option value="create" {% if mode=="create" %}selected{% endif %}>Create</option>
+    </select>
+
+    <label>Enter your question or text:</label>
+    <textarea name="user_input" rows="5" required>{{ user_input }}</textarea>
+
+    <button type="submit">Run</button>
+  </form>
+
+  {% if result %}
+  <div class="result">
+    <h3>Result:</h3>
+    <p>{{ result }}</p>
+
+    <form method="POST">
+      <input type="hidden" name="user_input" value="{{ user_input }}">
+      <input type="hidden" name="mode" value="{{ mode }}">
+      <label>Was this helpful?</label>
+      <button type="submit" name="feedback" value="yes">👍 Yes</button>
+      <button type="submit" name="feedback" value="no">👎 No</button>
+    </form>
+  </div>
+  {% endif %}
+</body>
+</html>
